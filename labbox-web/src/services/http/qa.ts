@@ -1,6 +1,7 @@
 import { apiFetch, API_TIMEOUTS } from '@/lib/api';
 import type { QaMessage } from '@/contracts/domain';
 import type { QaService } from '@/services/types';
+import { llmRequestHeaders } from '@/lib/llm-settings';
 
 export const httpQaService: QaService = {
   listMessages: (box_id, options) =>
@@ -11,6 +12,7 @@ export const httpQaService: QaService = {
     apiFetch<QaMessage>(`/boxes/${encodeURIComponent(box_id)}/qa`, {
       method: 'POST',
       body: input,
+      headers: llmRequestHeaders(),
       timeoutMs: API_TIMEOUTS.qa,
     }),
   clearMessages: (box_id) =>

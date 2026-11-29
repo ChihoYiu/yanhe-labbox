@@ -55,6 +55,11 @@ export const ERROR_CODE_COPY = {
     message: 'CAJ 文件没有成功转换为可读取的 PDF。',
     hint: '请在知网客户端导出 PDF 后再上传；也可以用「粘贴正文」导入。',
   },
+  LLM_API_KEY_REQUIRED: {
+    title: '需要 LLM API Key',
+    message: 'Agent 尚未配置模型 API Key，暂时不能生成回答。',
+    hint: '在 Agent 面板提交你的 DeepSeek API Key；Key 只保存在当前浏览器会话，不写入服务器。',
+  },
   LLM_TIMEOUT: {
     title: '分析等待超时',
     message: '这次请求在模型侧没有及时完成。',

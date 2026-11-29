@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ExternalLink,
   FileText,
+  KeyRound,
   Loader2,
   PanelRightClose,
   PanelRightOpen,
@@ -21,6 +22,7 @@ import { getErrorMessage } from '@/lib/copy/error-codes';
 import { useWorkspace } from '@/stores/workspace';
 import { useIsWide } from '@/hooks/use-media-query';
 import { usePublicDemo } from '@/hooks/use-public-demo';
+import { clearLlmApiKey, getLlmApiKey, saveLlmApiKey } from '@/lib/llm-settings';
 import { useFocusTrap } from '@/hooks/use-focus-trap';
 import { EASE_STANDARD, DURATION } from '@/lib/motion';
 import { cn } from '@/lib/utils';
@@ -237,6 +239,10 @@ function AgentBody({ box_id }: { box_id: string }) {
   const agentContext = useWorkspace((state) => state.agentContext);
   const [question, setQuestion] = useState('');
   const [clearOpen, setClearOpen] = useState(false);
+  const [apiKey, setApiKey] = useState(() => getLlmApiKey());
+  const [keyOpen, setKeyOpen] = useState(false);
+  const [keyDraft, setKeyDraft] = useState('');
+  const [keyError, setKeyError] = useState<string | null>(null);
   const publicDemo = usePublicDemo();
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -271,7 +277,10 @@ function AgentBody({ box_id }: { box_id: string }) {
       setQuestion('');
       void queryClient.invalidateQueries({ queryKey: ['qa', box_id] });
     },
-    onError: () => {
+    onError: (error) => {
+      if (error instanceof ApiCallError && error.code === 'LLM_API_KEY_REQUIRED') {
+        setKeyOpen(true);
+      }
       // 后端会把失败记录落库；刷新历史才能看到 failed 状态与错误码。
       void queryClient.invalidateQueries({ queryKey: ['qa', box_id] });
     },
@@ -292,13 +301,57 @@ function AgentBody({ box_id }: { box_id: string }) {
   function submit(text: string) {
     const trimmed = text.trim();
     if (!trimmed || mutation.isPending) return;
+    if (!getLlmApiKey()) {
+      setQuestion(trimmed);
+      setKeyDraft('');
+      setKeyError(null);
+      setKeyOpen(true);
+      return;
+    }
     mutation.mutate(trimmed);
+  }
+
+  function openKeyDialog() {
+    setKeyDraft('');
+    setKeyError(null);
+    setKeyOpen(true);
+  }
+
+  function saveKey(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = keyDraft.trim();
+    if (!value) {
+      setKeyError('请填写 API Key。');
+      return;
+    }
+    saveLlmApiKey(value);
+    setApiKey(value);
+    setKeyOpen(false);
+    setKeyDraft('');
+    setKeyError(null);
+  }
+
+  function removeKey() {
+    clearLlmApiKey();
+    setApiKey('');
+    setKeyOpen(false);
   }
 
   const failure = mutation.error ? getApiErrorCopy(mutation.error) : null;
 
   return (
     <>
+      {!apiKey ? (
+        <div className="border-b border-border bg-warn-soft px-3 py-2.5">
+          <p className="text-[11px] leading-5 text-ink-secondary">
+            Agent 需要 LLM API Key。未提交 Key 前不会调用模型，也不会生成回答。
+          </p>
+          <Button className="mt-2" size="sm" variant="secondary" onClick={openKeyDialog}>
+            <KeyRound className="h-3 w-3" aria-hidden />
+            配置 API Key
+          </Button>
+        </div>
+      ) : null}
       <div className="min-h-0 flex-1 overflow-y-auto">
         {(history.data?.length ?? 0) > 0 ? (
           <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
@@ -424,6 +477,13 @@ function AgentBody({ box_id }: { box_id: string }) {
             <span className="text-[9px] leading-4 text-ink-muted">
               回答可能不完整；请以引用原文为准。
             </span>
+            <button
+              type="button"
+              onClick={openKeyDialog}
+              className="shrink-0 rounded-sm px-1 text-[9px] text-ink-muted underline-offset-2 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring"
+            >
+              {apiKey ? 'API Key 已配置' : 'API Key'}
+            </button>
             <Button
               type="submit"
               size="sm"
@@ -448,6 +508,58 @@ function AgentBody({ box_id }: { box_id: string }) {
           await clearMutation.mutateAsync();
         }}
       />
+      {keyOpen ? (
+        <div
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-overlay/60 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="配置 LLM API Key"
+        >
+          <form
+            onSubmit={saveKey}
+            className="w-full max-w-sm rounded-lg border border-border bg-surface p-5 shadow-md"
+          >
+            <div className="flex items-center gap-2">
+              <KeyRound className="h-4 w-4 text-accent" aria-hidden />
+              <h2 className="font-serif text-xl text-ink">配置 LLM API Key</h2>
+            </div>
+            <p className="mt-2 text-xs leading-6 text-ink-secondary">
+              Agent 使用你的 DeepSeek API Key 生成回答。Key 只保存在当前浏览器会话，不写入后端数据库；每次问答随请求头发送给后端，仅用于本次模型调用。
+            </p>
+            <label htmlFor="llm-api-key" className="mt-4 block text-xs font-medium text-ink">
+              API Key
+            </label>
+            <input
+              id="llm-api-key"
+              type="password"
+              autoComplete="off"
+              autoFocus
+              value={keyDraft}
+              onChange={(event) => setKeyDraft(event.target.value)}
+              placeholder="sk-..."
+              className="mt-1 h-10 w-full rounded-sm border border-border bg-bg px-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-ring"
+            />
+            {keyError ? (
+              <p role="alert" className="mt-1.5 text-xs text-error">{keyError}</p>
+            ) : null}
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={removeKey}
+                className="text-xs text-ink-muted hover:text-error"
+              >
+                清除已保存 Key
+              </button>
+              <div className="flex gap-2">
+                <Button type="button" variant="secondary" size="sm" onClick={() => setKeyOpen(false)}>
+                  取消
+                </Button>
+                <Button type="submit" size="sm">保存</Button>
+              </div>
+            </div>
+          </form>
+        </div>
+      ) : null}
     </>
   );
 }

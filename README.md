@@ -42,7 +42,8 @@ pip install -e ".[api,ocr]"
 配置环境变量（不要提交真实密钥）：
 
 ```bash
-LABBOX_LLM_API_KEY=...
+# Agent 默认采用 BYOK：用户在页面提交自己的 API Key，不要求服务器保存 Key。
+# LABBOX_LLM_API_KEY=...        # 仅供内部部署的可选服务端 Key
 LABBOX_LLM_BASE_URL=https://api.deepseek.com
 LABBOX_LLM_MODEL=deepseek-flash
 LABBOX_OCR_ENABLED=1
@@ -82,6 +83,7 @@ cd labbox-web && npm test
 ## 公开演示与私有部署
 
 - 私有工作台：设置 `LABBOX_ACCESS_TOKEN`，前端 `VITE_AUTH_MODE=bearer`。
+- Agent：未提交用户 API Key 时不会调用模型；页面会提示先配置。Key 保存在当前浏览器会话，并随单次问答请求发送给后端，不写入服务器数据库。
 - 公开演示：独立 `public-backend` 服务、`LABBOX_PUBLIC_DEMO=1`、`LABBOX_DATA_DIR=/data-public`；Caddy 将 `/demo-api/*` 转发到该服务。
 - 公开站点：`labbox-web` 使用 `--mode sites` 构建到 `dist-sites`，Qoder Sites 发布 `dist-sites`，API 指向 `https://chihoyiu.xyz/demo-api`。
 - `deploy/.env`、`deploy/runtime*`、`labbox-web/dist*`、Qoder Sites 描述文件均不入库。

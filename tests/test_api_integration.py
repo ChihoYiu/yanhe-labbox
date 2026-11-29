@@ -51,6 +51,7 @@ def client(tmp_path, monkeypatch):
     # or persist() writes the production /data/state.db inside a deployment.
     monkeypatch.setattr(api.runtime, "sqlite_path", tmp_path / "api" / "state.db")
     monkeypatch.setattr(api.runtime, "backend", "json")
+    monkeypatch.setenv("LABBOX_ALLOW_DEV_QA", "1")
     api.runtime.upload_tickets = {}
     api.runtime.papers = PaperStore()
     api.runtime.registry = BoxRegistry()

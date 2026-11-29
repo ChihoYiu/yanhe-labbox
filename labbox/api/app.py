@@ -56,6 +56,7 @@ from labbox.parsing.errors import ParseError
 from labbox.parsing.ocr import ocr_pdf_bytes
 from labbox.parsing.store import PaperStore
 from labbox.qa.dev_client import DevExtractiveClient
+from labbox.qa.llm_client import OpenAICompatibleAnswerClient
 from labbox.qa.llm_client import client_from_env as real_answer_client
 from labbox.qa.service import GroundedAnswerService
 from labbox.qa.store import QAStore
@@ -280,6 +281,7 @@ app.add_middleware(
         "Authorization",
         "X-Request-Id",
         "X-Box-Id",
+        "X-LLM-API-Key",
     ],
 )
 
@@ -1483,7 +1485,18 @@ async def ask_box(box_id: str, request: Request, payload: dict[str, Any]) -> JSO
         if any(hint_parts)
         else None
     )
-    client = real_answer_client() or DevExtractiveClient()
+    client = _answer_client_for_request(request)
+    if client is None:
+        return _fail(
+            request,
+            {
+                "code": "LLM_API_KEY_REQUIRED",
+                "message": "请先在 Agent 设置中提交 LLM API Key，再使用问答。",
+                "details": None,
+                "retryable": False,
+            },
+            http_status=422,
+        )
     answers = GroundedAnswerService(
         store=runtime.papers,
         client=client,
@@ -2988,9 +3001,29 @@ def _translation_client() -> Any:
 
 
 def _qa_client_kind() -> str:
-    if not (os.environ.get("LABBOX_LLM_API_KEY") or "").strip():
+    if (os.environ.get("LABBOX_LLM_API_KEY") or "").strip():
+        return os.environ.get("LABBOX_LLM_MODEL", "deepseek-flash")
+    if (os.environ.get("LABBOX_ALLOW_DEV_QA") or "").strip().lower() in {"1", "true", "yes"}:
         return "dev_extractive"
-    return os.environ.get("LABBOX_LLM_MODEL", "deepseek-flash")
+    return "byok_required"
+
+
+def _answer_client_for_request(request: Request):
+    supplied = (request.headers.get("X-LLM-API-Key") or "").strip()
+    if supplied:
+        return OpenAICompatibleAnswerClient(
+            api_key=supplied,
+            base_url=os.environ.get("LABBOX_LLM_BASE_URL", "https://api.deepseek.com"),
+            model=os.environ.get("LABBOX_LLM_MODEL", "deepseek-flash"),
+            timeout=float(os.environ.get("LABBOX_LLM_TIMEOUT", "90") or 90),
+            temperature=float(os.environ.get("LABBOX_LLM_TEMPERATURE", "0.1") or 0.1),
+        )
+    client = real_answer_client()
+    if client is not None:
+        return client
+    if (os.environ.get("LABBOX_ALLOW_DEV_QA") or "").strip().lower() in {"1", "true", "yes"}:
+        return DevExtractiveClient()
+    return None
 
 
 @lru_cache(maxsize=1)
