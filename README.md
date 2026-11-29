@@ -3,6 +3,7 @@
 研盒 LabBox 是面向高校科研入门的证据优先科研工作台：把论文、数据、实验条件、分析结论和笔记收进同一个“课题盒子”，让 Agent 的每次回答都能回到盒内论文、题录、数据或笔记。
 
 - 公开演示：https://yanhe-labbox-cnx48vsfsdv.qoder.zone
+- 源码仓库：https://github.com/ChihoYiu/yanhe-labbox
 - 公开演示为只读 + Agent 问答，使用独立合成数据，不包含作者真实论文
 - 参赛帖：[docs/天池参赛帖-研盒LabBox.md](docs/天池参赛帖-研盒LabBox.md)
 - 赛事：2026 Qoder 高校创造力大赛 · StudyHack 学习科研赛道
