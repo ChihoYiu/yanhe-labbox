@@ -1,0 +1,61 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    env_file:
+      - .env
+    environment:
+      LABBOX_DATA_DIR: /data
+      LABBOX_API_HOST: 0.0.0.0
+      LABBOX_API_PORT: "8787"
+    volumes:
+      - ./runtime:/data
+    restart: unless-stopped
+
+  public-backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    env_file:
+      - .env
+    environment:
+      LABBOX_DATA_DIR: /data-public
+      LABBOX_API_HOST: 0.0.0.0
+      LABBOX_API_PORT: "8787"
+      LABBOX_ACCESS_TOKEN: ""
+      LABBOX_PUBLIC_DEMO: "1"
+      LABBOX_CORS_ORIGINS: "*"
+      LABBOX_RATE_LIMIT_PER_MINUTE: "20"
+    volumes:
+      - ./runtime-public:/data-public
+    restart: unless-stopped
+
+  frontend:
+    image: nginx:1.27-alpine
+    volumes:
+      - ../labbox-web/dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

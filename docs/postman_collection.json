@@ -1,0 +1,254 @@
+{
+  "info": {
+    "_postman_id": "6a6a0e2e-6b7f-4f88-9d8c-labbox0001",
+    "name": "LabBox API · 成员A 联调",
+    "description": "配合 docs/成员A-接口接入指南.md 使用。先执行「基础 / 创建盒子」，把返回的 data.id 填入 box_id 变量；导入论文后填入 paper_id；上传数据集后填入 dataset_id。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8787" },
+    { "key": "box_id", "value": "" },
+    { "key": "paper_id", "value": "" },
+    { "key": "experiment_id", "value": "" },
+    { "key": "dataset_id", "value": "" },
+    { "key": "file_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "基础",
+      "item": [
+        {
+          "name": "健康检查",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/health" }
+        },
+        {
+          "name": "当前会话",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/me" }
+        },
+        {
+          "name": "创建盒子",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"钙钛矿稳定性\",\n  \"description\": \"成员A 联调盒子\"\n}" },
+            "url": "{{base_url}}/boxes"
+          }
+        },
+        {
+          "name": "盒子列表",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes" }
+        },
+        {
+          "name": "盒子详情",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}" }
+        }
+      ]
+    },
+    {
+      "name": "论文",
+      "item": [
+        {
+          "name": "粘贴正文导入",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"生物炭吸附\",\n  \"text\": \"生物炭对亚甲基蓝的吸附动力学\\n\\n摘要：本文以稻壳生物炭为吸附剂。\\n\\n1. 材料与方法\\n温度 25 摄氏度，投加量 0.5 g。\\n\\n2. 结果\\n去除率为 92%。\"\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/papers/text"
+          }
+        },
+        {
+          "name": "论文列表",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/papers" }
+        },
+        {
+          "name": "论文详情（含 spans / experiments）",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/papers/{{paper_id}}" }
+        },
+        {
+          "name": "元信息报告",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/papers/{{paper_id}}/metadata" }
+        },
+        {
+          "name": "确认标题",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fields\": {\n    \"title\": { \"review_status\": \"confirmed\" }\n  }\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/papers/{{paper_id}}/metadata"
+          }
+        },
+        {
+          "name": "实验记录列表",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/papers/{{paper_id}}/experiments" }
+        },
+        {
+          "name": "实验卡片",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/experiments/{{experiment_id}}/card" }
+        },
+        {
+          "name": "字段出处定位",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/boxes/{{box_id}}/experiments/{{experiment_id}}/evidence?field=conditions[0]",
+              "host": ["{{base_url}}"],
+              "path": ["boxes", "{{box_id}}", "experiments", "{{experiment_id}}", "evidence"],
+              "query": [{ "key": "field", "value": "conditions[0]" }]
+            }
+          }
+        },
+        {
+          "name": "论文阅读视图",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/papers/{{paper_id}}/reader" }
+        },
+        {
+          "name": "翻译分段",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/papers/{{paper_id}}/translations" }
+        }
+      ]
+    },
+    {
+      "name": "检索与笔记",
+      "item": [
+        {
+          "name": "新建笔记",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"预实验\",\n  \"content\": \"温度 25 摄氏度下去除率最高。\\n\\n需要复做。\"\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/notes"
+          }
+        },
+        {
+          "name": "笔记列表",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/notes" }
+        },
+        {
+          "name": "盒内检索",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"question\": \"25 摄氏度下去除率如何\",\n  \"limit\": 5,\n  \"min_relevance\": 0.3\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/retrieval"
+          }
+        },
+        {
+          "name": "关键词搜索",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/boxes/{{box_id}}/search?query=25&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["boxes", "{{box_id}}", "search"],
+              "query": [{ "key": "query", "value": "25" }, { "key": "limit", "value": "5" }]
+            }
+          }
+        },
+        {
+          "name": "索引状态",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/index" }
+        },
+        {
+          "name": "盒子归属审计",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/audit" }
+        }
+      ]
+    },
+    {
+      "name": "问答与任务",
+      "item": [
+        {
+          "name": "提问",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"question\": \"温度是多少？\",\n  \"answer_type\": \"box_qa\"\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/qa"
+          }
+        },
+        {
+          "name": "问答历史",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/qa/messages" }
+        },
+        {
+          "name": "任务：论文总结",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"task_type\": \"paper_summary\",\n  \"question\": \"总结这篇论文\",\n  \"paper_ids\": [\"{{paper_id}}\"]\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/tasks"
+          }
+        },
+        {
+          "name": "任务：盒内问答",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"task_type\": \"box_qa\",\n  \"question\": \"温度是多少？\"\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/tasks"
+          }
+        }
+      ]
+    },
+    {
+      "name": "数据与分析",
+      "item": [
+        {
+          "name": "上传票据（CSV）",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"file_name\": \"data.csv\",\n  \"size\": 1234,\n  \"mime\": \"text/csv\"\n}" },
+            "url": "{{base_url}}/uploads/tickets"
+          }
+        },
+        {
+          "name": "建数据集",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"file_id\": \"{{file_id}}\",\n  \"file_name\": \"data.csv\",\n  \"name\": \"吸附数据\"\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/datasets"
+          }
+        },
+        {
+          "name": "数据集详情",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/datasets/{{dataset_id}}" }
+        },
+        {
+          "name": "新建变量映射",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"column_name\": \"温度(℃)\",\n  \"standard_name\": \"temperature\",\n  \"paper_variable_name\": \"温度\",\n  \"paper_id\": \"{{paper_id}}\"\n}" },
+            "url": "{{base_url}}/datasets/{{dataset_id}}/mappings"
+          }
+        },
+        {
+          "name": "条件与单位核对",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"box_id\": \"{{box_id}}\",\n  \"paper_ids\": [\"{{paper_id}}\"]\n}" },
+            "url": "{{base_url}}/datasets/{{dataset_id}}/compatibility"
+          }
+        },
+        {
+          "name": "数据分析",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"analysis_type\": \"data_summary\",\n  \"dataset_id\": \"{{dataset_id}}\",\n  \"paper_ids\": [\"{{paper_id}}\"]\n}" },
+            "url": "{{base_url}}/boxes/{{box_id}}/analyses"
+          }
+        },
+        {
+          "name": "分析列表",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/boxes/{{box_id}}/analyses" }
+        }
+      ]
+    }
+  ]
+}

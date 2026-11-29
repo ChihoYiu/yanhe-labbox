@@ -1,0 +1,76 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`EvidenceLink > badge variant 渲染角标并带 aria-label 1`] = `
+<DocumentFragment>
+  <span
+    class="inline-flex max-w-full"
+  >
+    <button
+      aria-label="引用第 2 条，点击跳转原文"
+      class="transition-colors duration-fast ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-50 inline-flex h-5 min-w-5 items-center justify-center rounded-sm border border-border px-1 text-[10px] text-ink-secondary nums hover:border-accent hover:bg-accent-soft hover:text-accent"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+      >
+        2
+      </span>
+    </button>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`EvidenceLink > citation variant 渲染标题、页码范围与 quote 1`] = `
+<DocumentFragment>
+  <span
+    class="inline-flex max-w-full w-full"
+  >
+    <button
+      aria-label="跳转到论文第 2 页"
+      class="transition-colors duration-fast ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-50 w-full max-w-full rounded-sm border border-border bg-surface px-3 py-2 text-left hover:border-ink-muted"
+      type="button"
+    >
+      <span
+        class="block min-w-0"
+      >
+        <span
+          class="block truncate font-serif text-sm text-ink"
+          title="添加剂工程与湿热稳定性"
+        >
+          添加剂工程与湿热稳定性
+        </span>
+        <span
+          class="mt-0.5 block text-[11px] text-ink-muted nums"
+        >
+          第 2–4 页
+        </span>
+        <span
+          class="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-secondary"
+        >
+          The PEAI additive improved T80 at 85 °C.
+        </span>
+      </span>
+    </button>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`EvidenceLink > inline variant 渲染行内链接 1`] = `
+<DocumentFragment>
+  <span
+    class="inline-flex max-w-full"
+  >
+    <button
+      aria-label="跳转到论文第 2 页"
+      class="transition-colors duration-fast ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-50 rounded-sm text-xs text-accent underline-offset-2 hover:underline"
+      type="button"
+    >
+      <span
+        class="inline-flex items-center gap-1"
+      >
+        来源 1
+      </span>
+    </button>
+  </span>
+</DocumentFragment>
+`;

@@ -1,0 +1,17 @@
+{$DOMAIN} {
+    encode zstd gzip
+
+    @demo path /demo-api /demo-api/*
+    handle_path /demo-api/* {
+        reverse_proxy public-backend:8787
+    }
+
+    @api path /health /docs /docs/* /openapi.json /me /auth/* /boxes* /papers* /evidence* /datasets* /mappings* /compatibility* /analyses* /uploads* /notes* /tasks* /standard-variables
+    handle @api {
+        reverse_proxy backend:8787
+    }
+
+    handle {
+        reverse_proxy frontend:80
+    }
+}

@@ -1,0 +1,36 @@
+[project]
+name = "labbox"
+version = "0.1.0"
+description = "LabBox research-box backend: paper parsing (task 3.2), metadata extraction (task 3.3) and experiment extraction (task 3.6)"
+requires-python = ">=3.11"
+dependencies = ["pypdf>=5.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+api = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "httpx>=0.27"]
+ocr = ["pymupdf>=1.24,<2.0"]
+
+[project.scripts]
+labbox-parse = "labbox.parsing.cli:main"
+labbox-extract = "labbox.extraction.cli:main"
+labbox-translate = "labbox.translation.cli:main"
+labbox-metadata = "labbox.metadata.cli:main"
+labbox-experiment = "labbox.experiments.cli:main"
+labbox-tasks = "labbox.tasks.cli:main"
+labbox-comparability = "labbox.tasks.comparability_cli:main"
+labbox-charts = "labbox.tasks.charts_cli:main"
+labbox-fit = "labbox.tasks.fit_cli:main"
+labbox-separate = "labbox.tasks.separate_cli:main"
+labbox-api = "labbox.api.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["labbox*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = [".", "tools"]

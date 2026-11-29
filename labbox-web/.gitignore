@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.env.local
+.env.*.local
+.vercel
+.shots
+*.log
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

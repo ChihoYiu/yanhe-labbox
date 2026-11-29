@@ -1,0 +1,4 @@
+/* Hallmark portable token entry.
+ * Canonical tokens live in src/styles/tokens.css and are imported by main.tsx.
+ */
+@import './src/styles/tokens.css';

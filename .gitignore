@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+samples/synthetic_*
+build/
+
+# local runtime state and secrets
+runtime/
+
+deploy/.env
+
+# local public demo runtime and generated publication artifacts
+deploy/runtime/
+deploy/runtime-public/
+labbox-web/dist-sites/
+*.qoder.site
+tools/cloudflared.exe
+rt_*.json
+.idea/
+
+dist/

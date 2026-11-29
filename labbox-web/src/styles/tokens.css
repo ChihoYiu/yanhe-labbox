@@ -1,0 +1,759 @@
+/* Hallmark · genre: editorial · macrostructure: Narrative Workflow / Workbench / Long Document
+ * theme: custom「矿物墨 Mineral Ink」 · design-system: design.md · designed-as-app
+ * pre-emit critique: P5 H5 E5 S5 R5 V4
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Mineral Ink — light
+   ------------------------------------------------------------------------- */
+:root {
+  --paper: oklch(97.2% 0.006 85);
+  --paper-2: oklch(99.2% 0.003 85);
+  --paper-3: oklch(94.5% 0.007 85);
+  --rule: oklch(86% 0.008 85);
+  --ink: oklch(20% 0.012 80);
+  --ink-2: oklch(43% 0.012 80);
+  --ink-3: oklch(50% 0.01 80);
+
+  --bg: var(--paper);
+  --surface: var(--paper-2);
+  --border: var(--rule);
+  --text: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+
+  --accent: oklch(50% 0.14 255);
+  --accent-hover: oklch(45% 0.14 255);
+  --accent-ink: oklch(44% 0.14 255);
+  --accent-contrast: oklch(99.2% 0.003 85);
+  --accent-soft: oklch(94% 0.02 255);
+  --accent-border: oklch(82% 0.05 255);
+  --accent-ring: oklch(55% 0.16 255 / 0.35);
+  --focus: oklch(55% 0.16 255);
+
+  --success: oklch(48% 0.13 150);
+  --success-soft: oklch(95% 0.02 150);
+  --success-border: oklch(82% 0.05 150);
+
+  --warn: oklch(52% 0.13 70);
+  --warn-soft: oklch(96% 0.02 80);
+  --warn-border: oklch(86% 0.06 80);
+
+  --error: oklch(50% 0.17 27);
+  --error-hover: oklch(45% 0.17 27);
+  --error-soft: oklch(96% 0.02 20);
+  --error-border: oklch(84% 0.06 20);
+
+  --grid-line: oklch(86% 0.008 85 / 0.42);
+  --overlay: oklch(20% 0.012 80 / 0.32);
+  --skeleton-base: oklch(94% 0.006 85);
+  --skeleton-highlight: oklch(97.5% 0.004 85);
+
+  /* Spectral mineral layer — decorative geometry, not text color */
+  --spectrum-1: oklch(52% 0.15 255);
+  --spectrum-2: oklch(52% 0.11 175);
+  --spectrum-3: oklch(58% 0.13 80);
+  --spectrum-4: oklch(55% 0.16 30);
+  --spectrum-5: oklch(52% 0.14 310);
+  --spectrum-gradient: linear-gradient(
+    100deg,
+    var(--spectrum-1),
+    var(--spectrum-2) 28%,
+    var(--spectrum-3) 52%,
+    var(--spectrum-4) 76%,
+    var(--spectrum-5)
+  );
+  --poly-1: oklch(52% 0.15 255 / 0.52);
+  --poly-2: oklch(52% 0.11 175 / 0.46);
+  --poly-3: oklch(58% 0.13 80 / 0.48);
+  --poly-4: oklch(55% 0.16 30 / 0.4);
+  --poly-5: oklch(52% 0.14 310 / 0.38);
+  --poly-stroke: oklch(20% 0.012 80 / 0.2);
+  --mesh-blend: multiply;
+  --aurora-1: oklch(60% 0.16 255 / 0.32);
+  --aurora-2: oklch(64% 0.15 30 / 0.24);
+  --aurora-3: oklch(60% 0.13 175 / 0.28);
+
+  --shadow-sm: 0 1px 2px oklch(20% 0.012 80 / 0.04);
+  --shadow-md: 0 10px 28px oklch(20% 0.012 80 / 0.07);
+  --shadow-lift: 0 24px 48px -26px oklch(20% 0.012 80 / 0.5);
+
+  --font-display: 'DengXian', '等线', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  --font-body: 'DengXian', '等线', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  --font-mono: 'DengXian', '等线', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-display: clamp(2.6rem, 5.2vw, 4.6rem);
+
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-media: 4px;
+  --radius-pill: 999px;
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 240ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Mineral Ink — dark
+   ------------------------------------------------------------------------- */
+.dark {
+  --paper: oklch(15% 0.008 255);
+  --paper-2: oklch(18% 0.009 255);
+  --paper-3: oklch(22% 0.01 255);
+  --rule: oklch(30% 0.01 255);
+  --ink: oklch(94% 0.006 85);
+  --ink-2: oklch(76% 0.008 85);
+  --ink-3: oklch(64% 0.008 85);
+
+  --accent: oklch(72% 0.12 255);
+  --accent-hover: oklch(78% 0.12 255);
+  --accent-ink: oklch(78% 0.12 255);
+  --accent-contrast: oklch(15% 0.008 255);
+  --accent-soft: oklch(24% 0.03 255);
+  --accent-border: oklch(40% 0.06 255);
+  --accent-ring: oklch(72% 0.12 255 / 0.4);
+  --focus: oklch(78% 0.12 255);
+
+  --success: oklch(72% 0.13 150);
+  --success-soft: oklch(24% 0.03 150);
+  --success-border: oklch(40% 0.06 150);
+
+  --warn: oklch(78% 0.13 75);
+  --warn-soft: oklch(26% 0.03 75);
+  --warn-border: oklch(44% 0.06 75);
+
+  --error: oklch(70% 0.16 25);
+  --error-hover: oklch(76% 0.16 25);
+  --error-soft: oklch(24% 0.04 25);
+  --error-border: oklch(42% 0.07 25);
+
+  --grid-line: oklch(30% 0.01 255 / 0.5);
+  --overlay: oklch(8% 0.01 255 / 0.62);
+  --skeleton-base: oklch(22% 0.008 255);
+  --skeleton-highlight: oklch(28% 0.009 255);
+
+  --spectrum-1: oklch(74% 0.12 255);
+  --spectrum-2: oklch(74% 0.1 175);
+  --spectrum-3: oklch(78% 0.12 80);
+  --spectrum-4: oklch(72% 0.14 30);
+  --spectrum-5: oklch(74% 0.12 310);
+  --poly-1: oklch(74% 0.12 255 / 0.3);
+  --poly-2: oklch(74% 0.1 175 / 0.26);
+  --poly-3: oklch(78% 0.12 80 / 0.24);
+  --poly-4: oklch(72% 0.14 30 / 0.24);
+  --poly-5: oklch(74% 0.12 310 / 0.26);
+  --poly-stroke: oklch(94% 0.006 85 / 0.16);
+  --mesh-blend: screen;
+  --aurora-1: oklch(74% 0.12 255 / 0.24);
+  --aurora-2: oklch(72% 0.14 30 / 0.18);
+  --aurora-3: oklch(74% 0.1 175 / 0.2);
+
+  --shadow-sm: 0 1px 2px oklch(5% 0.01 255 / 0.3);
+  --shadow-md: 0 12px 32px oklch(5% 0.01 255 / 0.42);
+  --shadow-lift: 0 26px 52px -26px oklch(5% 0.01 255 / 0.8);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    @apply bg-bg text-ink;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html[data-font-scale='lg'] {
+    font-size: 17px;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-family: var(--font-body);
+    font-feature-settings: 'cv11', 'ss01';
+    letter-spacing: 0.006em;
+    line-height: 1.7;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    font-style: normal;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline-color: var(--focus);
+  }
+
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 统一键盘焦点环 */
+  .focus-ring:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--focus);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hallmark utilities
+   ------------------------------------------------------------------------- */
+.lab-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.lab-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  vertical-align: 1px;
+  transform: rotate(45deg);
+  background: var(--spectrum-2);
+}
+
+.lab-spectrum-line {
+  background-image: var(--spectrum-gradient);
+  background-size: 220% 100%;
+  animation: lab-sheen 16s linear infinite;
+}
+
+.lab-spectrum-text {
+  background-image: var(--spectrum-gradient);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lab-sheen 16s linear infinite;
+}
+
+.lab-rise {
+  opacity: 0;
+  animation: lab-rise 1.05s var(--ease-soft) forwards;
+}
+
+.lab-line-in {
+  animation: lab-line-in 1.15s var(--ease-soft) both;
+}
+
+.lab-rule-grow {
+  transform-origin: left center;
+  animation: lab-rule-grow 1.45s var(--ease-soft) both;
+}
+
+.mesh-shard {
+  mix-blend-mode: var(--mesh-blend);
+}
+
+.mesh-drift-a {
+  animation: lab-drift-a 26s ease-in-out infinite;
+}
+
+.mesh-drift-b {
+  animation: lab-drift-b 32s ease-in-out infinite;
+}
+
+.mesh-drift-c {
+  animation: lab-drift-c 38s ease-in-out infinite;
+}
+
+.mesh-blob {
+  animation: lab-blob 24s ease-in-out infinite;
+}
+
+.mesh-outline {
+  stroke-dasharray: 6 10;
+  animation: lab-dash 40s linear infinite;
+}
+
+/* Polygon backdrop — one lattice pinned behind the whole home page */
+.poly-field-art {
+  mix-blend-mode: var(--mesh-blend);
+  transform: translate3d(0, calc(var(--fit, 0) * 72px), 0);
+  will-change: transform;
+}
+
+/* Cluster lags the fragments: it drifts up as the loose shards settle down */
+.cluster-flow {
+  transform: translate3d(0, calc(var(--fit, 0) * -120px), 0);
+  will-change: transform;
+}
+
+.poly-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      oklch(0% 0 0 / 0.014) 3px 4px
+    ),
+    radial-gradient(
+      ellipse at 45% 42%,
+      transparent 46%,
+      color-mix(in oklch, var(--paper) 20%, transparent) 100%
+    );
+}
+
+/* Fit factor: fragments sit loose at the top and settle into the lattice as you read */
+.shard-fit {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform:
+    translate(
+      calc(var(--dx, 0) * 1px * (1 - var(--fit, 0))),
+      calc(var(--dy, 0) * 1px * (1 - var(--fit, 0)))
+    )
+    rotate(calc(var(--dr, 0) * 1deg * (1 - var(--fit, 0))));
+}
+
+.shard-drift {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.shard-drift--0 {
+  animation: lab-drift-a 32s ease-in-out infinite;
+}
+
+.shard-drift--1 {
+  animation: lab-drift-b 40s ease-in-out infinite;
+  animation-delay: -14s;
+}
+
+.shard-drift--2 {
+  animation: lab-drift-c 36s ease-in-out infinite;
+  animation-delay: -22s;
+}
+
+/* Hero-only quiet zone over the shared field; panels carry it on later pages */
+.hero-quiet {
+  background: linear-gradient(
+    100deg,
+    var(--bg) 0%,
+    color-mix(in oklch, var(--bg) 70%, transparent) 36%,
+    transparent 64%
+  );
+}
+
+/* Page panels — the section under the viewport floats above the glass */
+.page-panel {
+  position: relative;
+  width: min(62rem, calc(100% - 3rem));
+  margin-inline: auto;
+  margin-block: 1.25rem;
+  background: color-mix(in oklch, var(--surface) 62%, transparent);
+  border: 1px solid color-mix(in oklch, var(--rule) 74%, var(--accent) 26%);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.5),
+    var(--shadow-md);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+  opacity: 0;
+  transform: perspective(1400px) translate3d(0, 28px, 0) rotateX(2deg) scale(0.99);
+  filter: blur(3px);
+  transition:
+    opacity 620ms var(--ease-soft),
+    transform 950ms var(--ease-bounce),
+    filter 720ms var(--ease-soft),
+    box-shadow 900ms var(--ease-soft);
+}
+
+[data-page-reveal].is-revealed > .page-panel {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--accent) 18%, transparent),
+    var(--shadow-lift);
+}
+
+.panel-rail {
+  position: absolute;
+  inset-inline: 18px;
+  top: 0;
+  height: 2px;
+  background: var(--spectrum-gradient);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms var(--ease-out) 120ms;
+  pointer-events: none;
+}
+
+[data-page-reveal].is-revealed > .page-panel > .panel-rail {
+  transform: scaleX(1);
+}
+
+.panel-index {
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+/* Hover lift — the box under the pointer rises above its neighbours */
+.lab-lift {
+  position: relative;
+  z-index: 0;
+  transition:
+    transform 320ms var(--ease-bounce),
+    box-shadow 300ms var(--ease-soft),
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-lift:hover,
+  .lab-lift:focus-within {
+    z-index: 4;
+    transform: translateY(-5px) scale(1.006);
+    background-color: var(--paper-2);
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--accent) 24%, transparent),
+      0 24px 56px -32px color-mix(in oklch, var(--accent) 55%, transparent),
+      var(--shadow-lift);
+  }
+}
+
+/* Section arrival: the panel under the viewport floats up over the glass */
+[data-page-reveal] {
+  position: relative;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: -20% -40%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    oklch(100% 0 0 / 0.22) 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(130%);
+}
+
+.lab-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.lab-measure {
+  max-width: 65ch;
+}
+
+.lab-rule {
+  border-top: 1px solid var(--rule);
+}
+
+.lab-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.lab-frame {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-media);
+}
+
+.lab-surface {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.lab-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion primitives
+   ------------------------------------------------------------------------- */
+.skeleton {
+  background-color: var(--skeleton-base);
+  background-image: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-highlight) 37%,
+    var(--skeleton-base) 63%
+  );
+  background-size: 400% 100%;
+  animation: labbox-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes labbox-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.pulse-highlight {
+  animation: labbox-pulse 1.2s cubic-bezier(0.2, 0, 0, 1) 1;
+}
+
+@keyframes labbox-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-ring);
+    background-color: var(--accent-soft);
+  }
+  55% {
+    box-shadow: 0 0 0 6px var(--accent-ring);
+    background-color: var(--accent-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+    background-color: transparent;
+  }
+}
+
+@keyframes lab-sheen {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes lab-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lab-line-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.32em, 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes lab-rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lab-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-22px, 14px, 0) rotate(1.8deg);
+  }
+}
+
+@keyframes lab-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, -18px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes lab-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, -12px, 0) scale(1.025);
+  }
+}
+
+@keyframes lab-blob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes lab-dash {
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skeleton,
+  .pulse-highlight,
+  .lab-rise,
+  .lab-line-in,
+  .lab-rule-grow,
+  .lab-spectrum-line,
+  .lab-spectrum-text,
+  .mesh-drift-a,
+  .mesh-drift-b,
+  .mesh-drift-c,
+  .mesh-blob,
+  .mesh-outline {
+    animation: none;
+  }
+
+  .shard-fit,
+  .shard-drift,
+  .poly-field-art,
+  .cluster-flow {
+    transform: none;
+    animation: none;
+  }
+
+  .lab-lift:hover,
+  .lab-lift:focus-within {
+    transform: none;
+  }
+
+  .page-panel {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .panel-rail {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .lab-rise,
+  .lab-line-in,
+  .lab-rule-grow {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .btn-sheen::after {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   P7 reader: per-character translation fade-in
+   ------------------------------------------------------------------------- */
+.reader-char {
+  opacity: 0;
+  animation: labbox-char-in 0.16s ease-out forwards;
+}
+
+@keyframes labbox-char-in {
+  from {
+    opacity: 0;
+    transform: translateY(1px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-char {
+    animation: none;
+    opacity: 1;
+  }
+}
