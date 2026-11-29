@@ -4,7 +4,7 @@
 
 - 公开演示：https://yanhe-labbox-cnx48vsfsdv.qoder.zone
 - 源码仓库：https://github.com/ChihoYiu/yanhe-labbox
-- 公开演示为只读 + Agent 问答，使用独立合成数据，不包含作者真实论文
+- 公开演示使用独立合成数据，可浏览、问答、新建、上传、编辑和删除；不包含作者真实论文
 - 参赛帖：[docs/天池参赛帖-研盒LabBox.md](docs/天池参赛帖-研盒LabBox.md)
 - 赛事：2026 Qoder 高校创造力大赛 · StudyHack 学习科研赛道
 
@@ -84,7 +84,7 @@ cd labbox-web && npm test
 
 - 私有工作台：设置 `LABBOX_ACCESS_TOKEN`，前端 `VITE_AUTH_MODE=bearer`。
 - Agent：未提交用户 API Key 时不会调用模型；页面会提示先配置。Key 保存在当前浏览器会话，并随单次问答请求发送给后端，不写入服务器数据库。
-- 公开演示：独立 `public-backend` 服务、`LABBOX_PUBLIC_DEMO=1`、`LABBOX_DATA_DIR=/data-public`；Caddy 将 `/demo-api/*` 转发到该服务。
+- 公开演示：独立 `public-backend` 服务、`LABBOX_PUBLIC_DEMO=0`、`LABBOX_DATA_DIR=/data-public`；Caddy 将 `/demo-api/*` 转发到该服务。公开演示数据可被访客修改，仅用于体验。
 - 公开站点：`labbox-web` 使用 `--mode sites` 构建到 `dist-sites`，Qoder Sites 发布 `dist-sites`，API 指向 `https://chihoyiu.xyz/demo-api`。
 - `deploy/.env`、`deploy/runtime*`、`labbox-web/dist*`、Qoder Sites 描述文件均不入库。
 
