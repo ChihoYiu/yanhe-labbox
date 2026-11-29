@@ -3,10 +3,9 @@ import { AppHeader } from '@/components/layout/app-header';
 import { NetworkBanner } from '@/components/ui/network-banner';
 import { Toast } from '@/components/ui/toast';
 import { ShortcutsProvider } from '@/hooks/use-shortcuts';
-import { usePublicDemo } from '@/hooks/use-public-demo';
+import { isPublicDemoNotice } from '@/config/env';
 
 export function AppShell() {
-  const publicDemo = usePublicDemo();
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg">
       <ShortcutsProvider />
@@ -19,9 +18,9 @@ export function AppShell() {
 
       <AppHeader />
       <NetworkBanner />
-      {publicDemo ? (
+      {isPublicDemoNotice ? (
         <div className="border-b border-border bg-accent-soft px-4 py-1.5 text-center text-[11px] text-ink-secondary">
-          公开演示 · 仅开放浏览与问答；新建、上传、编辑和删除已关闭
+          公开演示 · 独立合成数据；可浏览、问答、新建、上传、编辑和删除
         </div>
       ) : null}
 

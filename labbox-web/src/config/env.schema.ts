@@ -33,6 +33,10 @@ export const envSchema = z
       .enum(['true', 'false'])
       .default('false')
       .transform((value) => value === 'true'),
+    VITE_PUBLIC_DEMO_NOTICE: z
+      .enum(['true', 'false'])
+      .default('false')
+      .transform((value) => value === 'true'),
     VITE_MOCK_FAILURE_RATE: z.preprocess(
       emptyToUndefined,
       z.coerce

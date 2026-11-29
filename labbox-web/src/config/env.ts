@@ -7,6 +7,7 @@ const result = parseEnv({
   VITE_SENTRY_DSN: import.meta.env.VITE_SENTRY_DSN,
   VITE_AUTH_MODE: import.meta.env.VITE_AUTH_MODE,
   VITE_PUBLIC_DEMO: import.meta.env.VITE_PUBLIC_DEMO,
+  VITE_PUBLIC_DEMO_NOTICE: import.meta.env.VITE_PUBLIC_DEMO_NOTICE,
   VITE_MOCK_FAILURE_RATE: import.meta.env.VITE_MOCK_FAILURE_RATE,
 });
 
@@ -22,3 +23,4 @@ export const API_BASE_URL = env.VITE_API_BASE_URL;
 export const isMockDataSource = env.VITE_DATA_SOURCE === 'mock';
 export const isDemoMode = env.VITE_DEMO_MODE;
 export const isPublicDemo = env.VITE_PUBLIC_DEMO;
+export const isPublicDemoNotice = env.VITE_PUBLIC_DEMO_NOTICE;
