@@ -16,7 +16,7 @@
 - **证据优先问答**：先检索当前论文/盒子，再生成带引用的回答；题录、正文、笔记、实验卡片分开标注；网络检索只作明确标注的兜底
 - **数据集**：CSV 导入、字段识别、变量映射、可比性检查、描述统计、箱线图与 SVG 导出
 - **工作台**：资料树、论文卡片、分析记录、盒内笔记、文献关系白板
-- **公开/私有隔离**：公开演示使用独立数据目录和只读+问答权限；真实工作台可继续使用访问码保护
+- **公开/私有隔离**：公开演示使用独立数据目录并开放完整体验；真实工作台可继续使用访问码保护
 
 ## 技术栈
 
@@ -48,8 +48,8 @@ LABBOX_LLM_BASE_URL=https://api.deepseek.com
 LABBOX_LLM_MODEL=deepseek-flash
 LABBOX_OCR_ENABLED=1
 LABBOX_STORAGE_BACKEND=sqlite
-LABBOX_ACCESS_TOKEN=...        # 留空则关闭访问码；公开演示请配合只读模式
-LABBOX_PUBLIC_DEMO=0           # 1 = 仅浏览 + 问答
+LABBOX_ACCESS_TOKEN=...        # 留空则关闭访问码；公开演示使用独立可写数据目录
+LABBOX_PUBLIC_DEMO=0           # 0 = 可写演示；1 = 仅浏览 + 问答
 LABBOX_DATA_DIR=./runtime/api
 ```
 

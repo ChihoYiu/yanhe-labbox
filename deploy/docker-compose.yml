@@ -24,7 +24,7 @@ services:
       LABBOX_API_HOST: 0.0.0.0
       LABBOX_API_PORT: "8787"
       LABBOX_ACCESS_TOKEN: ""
-      LABBOX_PUBLIC_DEMO: "1"
+      LABBOX_PUBLIC_DEMO: "0"
       LABBOX_CORS_ORIGINS: "*"
       LABBOX_RATE_LIMIT_PER_MINUTE: "20"
     volumes:
